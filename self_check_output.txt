@@ -1,0 +1,53 @@
+---- Part A  DynamicArray ----
+[PASS] addLast and get keep the order
+[PASS] add(i, e) shifts later elements right
+[PASS] set returns the old element
+[PASS] remove(i) returns the element and shifts left
+[PASS] capacity starts at 4 and doubles when full
+[PASS] capacity halves at one quarter, never below 4
+[PASS] no shrink right after growing (no thrashing)
+[PASS] bad index throws IndexOutOfBoundsException
+[PASS] iterator visits all elements in order
+[PASS] iterator.remove deletes the last returned element
+
+---- Part B  LinkedPositionalList ----
+[PASS] empty list: first() and last() are null
+[PASS] addFirst/addLast/first/last/before/after
+[PASS] addBefore/addAfter
+[PASS] set returns the old element
+[PASS] remove makes the position invalid
+[PASS] position of another list is rejected
+[PASS] positions() walks all positions in order
+[PASS] iterator.remove removes the last returned element
+[PASS] splitAfter(p) moves the tail to a new list
+[PASS] splitAfter(null) and splitAfter(last)
+[PASS] appendAll moves all elements and keeps positions
+
+---- Part C  TextEditor ----
+[PASS] a new editor has one empty line
+[PASS] typing inserts before the cursor
+[PASS] setText / getText round trip
+[PASS] Enter splits the line at the cursor
+[PASS] Backspace inside a line and at a line start
+[PASS] Delete inside a line and at a line end
+[PASS] Backspace at (0,0) and Delete at the very end do nothing
+[PASS] Left/Right cross line boundaries
+[PASS] Up/Down keep the column or go to a shorter line's end
+[PASS] Home/End and moveTo clamping
+[PASS] a bookmark follows its line when lines are added above
+[PASS] a bookmark survives splitting and joining its line
+[PASS] bookmark rules: lost, end of line, empty line, rename, remove
+[PASS] find moves to the next match, with wrap-around
+[PASS] charCount and wordCount
+[PASS] iterating over the editor
+[PASS] lines live in the dynamic array (capacity grows and shrinks)
+
+---- Part E  fail-fast (optional) ----
+[PASS] changing the list during iteration throws
+[PASS] iterator.remove does not break the iteration
+
+================ summary ================
+Part A  DynamicArray             10 / 10
+Part B  LinkedPositionalList     11 / 11
+Part C  TextEditor               17 / 17
+Part E  fail-fast (optional)      2 /  2
