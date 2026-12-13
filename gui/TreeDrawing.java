@@ -64,6 +64,7 @@ class TreeDrawing<T> extends JComponent implements Scrollable {
 
     private final Model<T> model;
     private final boolean circles; // true: small circles; false: boxes with text
+    private Theme theme = Theme.LIGHT;
     private final Map<T, int[]> place = new IdentityHashMap<>(); // item -> {column, row}
     private final Map<T, T> parentOf = new IdentityHashMap<>();
     private final List<T> order = new ArrayList<>();
@@ -74,6 +75,7 @@ class TreeDrawing<T> extends JComponent implements Scrollable {
         this.model = model;
         this.circles = circles;
         setOpaque(true);
+        setBackground(theme.canvasBg());
         setFont(new Font(Font.SANS_SERIF, Font.BOLD, 11));
         ToolTipManager.sharedInstance().registerComponent(this);
         addMouseListener(new MouseAdapter() {
@@ -84,6 +86,12 @@ class TreeDrawing<T> extends JComponent implements Scrollable {
                     onClick.accept(t);
             }
         });
+    }
+
+    void setTheme(Theme theme) {
+        this.theme = theme;
+        setBackground(theme.canvasBg());
+        repaint();
     }
 
     /** Recomputes the layout and scrolls to the current item. */
@@ -213,17 +221,17 @@ class TreeDrawing<T> extends JComponent implements Scrollable {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         Rectangle clip = g.getClipBounds() != null ? g.getClipBounds() : new Rectangle(0, 0, getWidth(), getHeight());
-        g.setColor(BG);
+        g.setColor(theme.canvasBg());
         g.fill(clip);
         if (error != null) {
-            g.setColor(TextCanvas.ERROR);
+            g.setColor(theme.error());
             g.setFont(getFont().deriveFont(Font.BOLD, 13f));
             g.drawString("Cannot draw:", 12, 24);
             drawWrapped(g, error, 12, 44, Math.max(200, getParent() == null ? 300 : getParent().getWidth() - 24));
             return;
         }
         if (order.isEmpty()) {
-            g.setColor(CIRCLE);
+            g.setColor(theme.treeNode());
             g.drawString("(empty)", 12, 24);
             return;
         }
@@ -245,7 +253,7 @@ class TreeDrawing<T> extends JComponent implements Scrollable {
                 continue;
             int[] p = place.get(t), q = place.get(parent);
             boolean hot = marked.containsKey(t);
-            g.setColor(hot ? ACCENT : EDGE);
+            g.setColor(hot ? theme.treeAccent() : theme.treeEdge());
             g.setStroke(new BasicStroke(hot ? 3f : 1.6f));
             if (p[0] == q[0]) {
                 g.drawLine(x(q), y(q), x(p), y(p));
@@ -269,17 +277,17 @@ class TreeDrawing<T> extends JComponent implements Scrollable {
             } catch (RuntimeException e) {
                 label = "?";
             }
-            g.setColor(cur ? ACCENT : Color.WHITE);
+            g.setColor(cur ? theme.treeAccentFill() : theme.treeNodeFill());
             if (circles)
                 g.fillOval(cx - R, cy - R, 2 * R, 2 * R);
             else
                 g.fillRoundRect(cx - boxW / 2, cy - BOX_H / 2, boxW, BOX_H, 10, 10);
-            g.setColor(cur || hot ? ACCENT : (first ? FIRST : CIRCLE));
+            g.setColor(cur || hot ? theme.treeAccent() : (first ? theme.treeFirst() : theme.treeNode()));
             if (circles)
                 g.drawOval(cx - R, cy - R, 2 * R, 2 * R);
             else
                 g.drawRoundRect(cx - boxW / 2, cy - BOX_H / 2, boxW, BOX_H, 10, 10);
-            g.setColor(cur ? Color.WHITE : (hot ? ACCENT : CIRCLE));
+            g.setColor(cur ? Color.WHITE : (hot ? theme.treeAccent() : theme.treeNode()));
             g.drawString(label, cx - fm.stringWidth(label) / 2, cy + fm.getAscent() / 2 - 2);
         }
     }

@@ -1,12 +1,14 @@
 # Text Editor
 
-A Java-based text editing application developed as part of university coursework in Data Structures and Algorithms. The project explores the implementation and practical application of custom data structures through a functional text editor with editing history, version management, and live text statistics.
+A feature-rich Java text editor developed as part of university coursework in Data Structures and Algorithms. The project combines custom data structures with a graphical editing environment, editing history, version management, live word statistics, and integrated development-oriented tools.
 
 ## Overview
 
-The application is a multiline text editor designed around custom data structures and object-oriented principles. It provides core text manipulation functionality while incorporating additional capabilities for tracking editing operations, managing document history, and analysing text in real time.
+The application is a multiline text editor built using Java and Swing, with a focus on implementing and applying fundamental data structures in a practical software project.
 
-The project demonstrates how fundamental computer science concepts can be applied to a practical software application, with an emphasis on efficient data organization, modular design, and extensibility.
+Beyond core text editing, it provides document history and version navigation, real-time word statistics, syntax highlighting for multiple programming languages, and a customizable graphical interface. Additional tools, including a file explorer and integrated terminal, extend the editor into a lightweight development environment.
+
+The project emphasizes data structure implementation, algorithmic efficiency, object-oriented design, and the integration of independently developed components into a cohesive application.
 
 ## Features
 
@@ -14,27 +16,82 @@ The project demonstrates how fundamental computer science concepts can be applie
 
 - Multiline text editing
 - Character and text insertion and deletion
-- Line splitting and merging
-- Cursor navigation and text manipulation
-- Document loading and saving
-- Search functionality
+- Line manipulation
+- Cursor navigation
+- Multiple document tabs
+- Document creation, opening, and saving
+- Sample text loading
+- Find functionality with next and previous match navigation
+- Line and word selection
+- Line commenting
+- Line movement
+- Undo and redo
 - Bookmarks and navigation
 
 ### Editing History and Version Management
 
 - Tracking editing operations
-- Managing editing sessions
-- Recording and organizing document changes
-- Maintaining document versions
-- History navigation and visualization
-- Tree-based representation of editing history
+- Editing session management
+- Document history
+- Version management
+- History and version visualization
+- Tree-based history representation
+- Navigation between recorded versions
 
 ### Live Word Statistics
 
-- Real-time word statistics
-- Word counting and frequency analysis
-- Tracking changes in document statistics
-- Text analysis during editing
+- Live word counting
+- Word frequency tracking
+- Alphabetical ordering for words with equal frequency
+- Word statistics panel
+- Cursor-based word inspection
+- Statistics validation and checking
+
+### Syntax Highlighting
+
+Syntax highlighting for:
+
+- Java
+- Python
+- C and C++
+- JavaScript and TypeScript
+- JSON
+- HTML and XML
+- Plain text
+
+Language detection is supported through file extensions.
+
+### Graphical Interface
+
+- Dark and light themes
+- Adjustable editor zoom
+- Configurable font size and font family
+- Multiple editor panels
+- Status information
+- File explorer panel
+- Integrated terminal
+- History and tree visualization panels
+- Bookmarks panel
+- Word statistics panel
+- Keyboard shortcuts
+- Configurable workspace layout
+
+### File Explorer
+
+- Directory navigation
+- File opening
+- Folder selection
+- File creation
+- Folder creation
+- File renaming
+- Explorer refresh
+
+### Integrated Terminal
+
+- Embedded system shell
+- Terminal output and command interaction
+- Clear and restart controls
+- Platform-dependent shell integration
 
 ## Data Structures
 
@@ -44,67 +101,80 @@ The project implements and utilizes custom data structures, including:
 - Linked positional lists
 - Positional list abstractions
 - Trees and linked trees
-- Stacks and queues
+- Stacks
+- Queues
 - Iterators and iterable collections
-- Structures for managing editing operations and document history
+- Structures for managing editing operations and document versions
+- Custom structures for efficient word statistics
 
-These implementations support text manipulation, history organization, version management, and text analysis while providing practical experience with data structure design and application.
+These implementations are used throughout the editor to support text manipulation, history management, version organization, traversal, and text analysis.
 
 ## Concepts
 
 - Object-Oriented Programming
 - Abstract Data Types (ADTs)
 - Data Structures and Algorithms
-- Iterators and Iterable collections
 - Encapsulation and modular design
+- Iterators and Iterable collections
 - Algorithmic complexity
-- Efficient text processing
-- Operation tracking and version management
+- Text processing
+- Editing operation tracking
+- Version management
 - Tree traversal and visualization
-- Real-time text analysis
+- Real-time statistics
+- GUI development and event-driven programming
 
 ## Technologies
 
 - Java
 - Java Swing
+- AWT
 - Custom data structures
 - Object-oriented design
 
-## Getting Started
-
-### Requirements
+## Requirements
 
 - JDK 11 or later
 - A Java-compatible development environment or command-line tools
 
-### Running the Project
+## Getting Started
 
-1. Clone the repository.
-2. Ensure the required JDK is installed.
-3. Open the project in your preferred Java development environment.
-4. Configure the source directory and required packages.
-5. Compile the Java source files.
-6. Run the application's main entry point.
+### Clone the Repository
 
-The exact compilation and execution commands depend on the project's source layout and IDE configuration.
+```bash
+git clone <repository-url>
+cd <repository-directory>
+```
+
+### Compile
+
+Compile the Java source files using your preferred Java development environment or command-line workflow.
+
+### Run
+
+Launch the application's main entry point:
+
+```text
+gui.Main
+```
+
+The exact compilation and execution commands depend on the source directory configuration and classpath setup.
 
 ## Project Structure
 
-The project is organized into packages responsible for different aspects of the application:
-
-| Package | Responsibility |
+| Package | Description |
 |---|---|
 | `editor` | Core text editing functionality |
-| `gui` | User interface and visualization components |
+| `gui` | Graphical interface, editor panels, themes, terminal, explorer, and visualizations |
 | `ds` | Custom data structures and implementations |
 | `history` | Editing operations, sessions, history, and version management |
-| `stats` | Live word statistics and text analysis |
+| `stats` | Word statistics and frequency analysis |
 | `check` | Self-checks and validation |
 
 ## Purpose
 
-This project combines practical text editing functionality with the implementation and application of fundamental data structures and algorithms.
+This project explores the practical application of fundamental data structures and algorithms through the development of a progressively extended text editor.
 
-By progressively extending the editor with editing history, version management, and live word statistics, it explores how custom data structures can support increasingly sophisticated functionality while maintaining a modular and extensible software design.
+By combining document editing, history and version management, live text statistics, syntax highlighting, and development-oriented GUI tools, it demonstrates how custom data structures and object-oriented design can be used to build a modular and extensible software application.
 
-The project serves as both a functional application and a practical study of data structures, algorithmic efficiency, and software engineering principles.
+The project serves both as a functional editor and as an implementation-oriented study of data structures, algorithmic efficiency, and software engineering.

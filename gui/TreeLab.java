@@ -11,9 +11,10 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * "Tree lab": tries the student's LinkedTree<String> before it is used for the
@@ -35,9 +36,16 @@ class TreeLab extends JPanel {
 
     private LinkedTree<String> tree;
     private Position<String> selected;
+    private Theme theme = Theme.LIGHT;
     private final TreeDrawing<Position<String>> drawing;
+    private final JPanel buttonsPanel = new JPanel(new GridLayout(2, 4, 4, 4));
+    private final List<JButton> buttons = new ArrayList<>();
+    private final JScrollPane scroll;
+    private final JPanel south = new JPanel(new BorderLayout(0, 4));
     private final JLabel info = new JLabel(" ");
     private final JTextArea result = new JTextArea(3, 30);
+    private final JScrollPane resultScroll;
+    private boolean infoError;
 
     TreeLab() {
         super(new BorderLayout(0, 6));
@@ -83,30 +91,29 @@ class TreeLab extends JPanel {
             refresh("Selected \"" + p.getElement() + "\"");
         });
 
-        JPanel buttons = new JPanel(new GridLayout(2, 4, 4, 4));
-        buttons.add(button("Sample", this::sample));
-        buttons.add(button("Add...", this::addItem));
-        buttons.add(button("Rename...", this::rename));
-        buttons.add(button("Remove", this::remove));
-        buttons.add(button("Preorder", this::preorder));
-        buttons.add(button("Postorder", this::postorder));
-        buttons.add(button("Breadth-first", this::breadthFirst));
-        buttons.add(button("Clear", this::clear));
-        add(buttons, BorderLayout.NORTH);
+        buttonsPanel.add(button("Sample", this::sample));
+        buttonsPanel.add(button("Add...", this::addItem));
+        buttonsPanel.add(button("Rename...", this::rename));
+        buttonsPanel.add(button("Remove", this::remove));
+        buttonsPanel.add(button("Preorder", this::preorder));
+        buttonsPanel.add(button("Postorder", this::postorder));
+        buttonsPanel.add(button("Breadth-first", this::breadthFirst));
+        buttonsPanel.add(button("Clear", this::clear));
+        add(buttonsPanel, BorderLayout.NORTH);
 
-        JScrollPane scroll = new JScrollPane(drawing);
-        scroll.getViewport().setBackground(TreeDrawing.BG);
+        scroll = new JScrollPane(drawing);
         add(scroll, BorderLayout.CENTER);
 
-        JPanel south = new JPanel(new BorderLayout(0, 4));
-        info.setFont(info.getFont().deriveFont(Font.PLAIN, 12f));
+        info.setFont(Theme.uiFont(Font.PLAIN, 14.5f));
         south.add(info, BorderLayout.NORTH);
         result.setEditable(false);
         result.setLineWrap(true);
         result.setWrapStyleWord(true);
-        result.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-        south.add(new JScrollPane(result), BorderLayout.CENTER);
+        result.setFont(Theme.monoFont(Font.PLAIN, 14.5f));
+        resultScroll = new JScrollPane(result);
+        south.add(resultScroll, BorderLayout.CENTER);
         add(south, BorderLayout.SOUTH);
+        applyTheme();
         clear();
     }
 
@@ -114,7 +121,27 @@ class TreeLab extends JPanel {
         JButton b = new JButton(text);
         b.setFocusable(false);
         b.addActionListener(e -> run(text, action));
+        buttons.add(b);
         return b;
+    }
+
+    void setTheme(Theme theme) {
+        this.theme = theme;
+        applyTheme();
+    }
+
+    private void applyTheme() {
+        theme.stylePanel(this);
+        theme.stylePanel(buttonsPanel);
+        for (JButton b : buttons)
+            theme.styleButton(b);
+        drawing.setTheme(theme);
+        theme.styleScrollPane(scroll, theme.canvasBg(), false);
+        theme.stylePanel(south);
+        info.setForeground(infoError ? theme.error() : theme.statusText());
+        theme.styleTextArea(result);
+        theme.styleScrollPane(resultScroll, theme.controlBg(), false);
+        repaint();
     }
 
     /**
@@ -126,7 +153,8 @@ class TreeLab extends JPanel {
             refresh(what);
         } catch (RuntimeException e) {
             refresh(null);
-            info.setForeground(TextCanvas.ERROR);
+            infoError = true;
+            info.setForeground(theme.error());
             info.setText(what + ": " + EditorView.describe(e));
         }
     }
@@ -216,7 +244,8 @@ class TreeLab extends JPanel {
         drawing.modelChanged();
         if (what == null)
             return;
-        info.setForeground(new Color(0x3C4655));
+        infoError = false;
+        info.setForeground(theme.statusText());
         try {
             String s = "size " + tree.size();
             if (!tree.isEmpty())
@@ -227,7 +256,8 @@ class TreeLab extends JPanel {
             }
             info.setText(s + "   |   " + what);
         } catch (RuntimeException e) {
-            info.setForeground(TextCanvas.ERROR);
+            infoError = true;
+            info.setForeground(theme.error());
             info.setText(EditorView.describe(e));
         }
     }
