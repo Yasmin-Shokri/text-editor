@@ -1,14 +1,16 @@
 # Text Editor
 
-A Java-based text editing application developed as part of university coursework in Data Structures and Algorithms. The project focuses on implementing text editing functionality using custom data structures while exploring efficient data organization, manipulation, and version management.
+A Java-based text editing application developed as part of university coursework in Data Structures and Algorithms. The project explores the implementation and practical application of custom data structures through a functional text editor with editing history, version management, and live text statistics.
 
 ## Overview
 
-The application is a multiline text editor built around custom data structures and object-oriented design. It provides core text editing functionality alongside an editing history system that records editing operations and manages document versions.
+The application is a multiline text editor designed around custom data structures and object-oriented principles. It provides core text manipulation functionality while incorporating additional capabilities for tracking editing operations, managing document history, and analysing text in real time.
 
-The project demonstrates how fundamental data structures and algorithms can be applied to a practical application, with an emphasis on modularity, data organization, and efficient manipulation.
+The project demonstrates how fundamental computer science concepts can be applied to a practical software application, with an emphasis on efficient data organization, modular design, and extensibility.
 
 ## Features
+
+### Text Editing
 
 - Multiline text editing
 - Character and text insertion and deletion
@@ -17,31 +19,36 @@ The project demonstrates how fundamental data structures and algorithms can be a
 - Document loading and saving
 - Search functionality
 - Bookmarks and navigation
-- Editing history and operation tracking
-- Version management
-- History visualization and navigation
-- Custom data structures for text and history management
 
-## Editing History
+### Editing History and Version Management
 
-The history system extends the editor by tracking editing operations and organizing document changes into manageable history records and versions.
+- Tracking editing operations
+- Managing editing sessions
+- Recording and organizing document changes
+- Maintaining document versions
+- History navigation and visualization
+- Tree-based representation of editing history
 
-It introduces dedicated components for representing edits, managing editing sessions, maintaining history, and handling versions.
+### Live Word Statistics
 
-This functionality provides a foundation for exploring how editing operations can be recorded, organized, and represented using data structures.
+- Real-time word statistics
+- Word counting and frequency analysis
+- Tracking changes in document statistics
+- Text analysis during editing
 
 ## Data Structures
 
-The project implements and uses custom data structures, including:
+The project implements and utilizes custom data structures, including:
 
 - Dynamic arrays
 - Linked positional lists
-- Trees and linked trees
 - Positional list abstractions
+- Trees and linked trees
+- Stacks and queues
 - Iterators and iterable collections
 - Structures for managing editing operations and document history
 
-These implementations support document manipulation and history organization while providing practical experience with abstract data types and data structure design.
+These implementations support text manipulation, history organization, version management, and text analysis while providing practical experience with data structure design and application.
 
 ## Concepts
 
@@ -51,9 +58,10 @@ These implementations support document manipulation and history organization whi
 - Iterators and Iterable collections
 - Encapsulation and modular design
 - Algorithmic complexity
-- Text manipulation
+- Efficient text processing
 - Operation tracking and version management
-- Data organization and traversal
+- Tree traversal and visualization
+- Real-time text analysis
 
 ## Technologies
 
@@ -84,14 +92,19 @@ The exact compilation and execution commands depend on the project's source layo
 
 The project is organized into packages responsible for different aspects of the application:
 
-- `editor` — Core text editing functionality
-- `gui` — User interface and visualization components
-- `ds` — Custom data structures and their implementations
-- `history` — Editing operations, sessions, history, and version management
-- `check` — Self-checks and validation
+| Package | Responsibility |
+|---|---|
+| `editor` | Core text editing functionality |
+| `gui` | User interface and visualization components |
+| `ds` | Custom data structures and implementations |
+| `history` | Editing operations, sessions, history, and version management |
+| `stats` | Live word statistics and text analysis |
+| `check` | Self-checks and validation |
 
 ## Purpose
 
 This project combines practical text editing functionality with the implementation and application of fundamental data structures and algorithms.
 
-By extending the editor with an editing history system, it explores how data structures can be used to represent, organize, and manage changes to a document while maintaining a modular and extensible software design.
+By progressively extending the editor with editing history, version management, and live word statistics, it explores how custom data structures can support increasingly sophisticated functionality while maintaining a modular and extensible software design.
+
+The project serves as both a functional application and a practical study of data structures, algorithmic efficiency, and software engineering principles.

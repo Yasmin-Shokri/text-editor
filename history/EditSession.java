@@ -2,6 +2,7 @@ package history;
 
 import editor.Editor;
 import editor.TextEditor;
+import stats.WordTracker;
 
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -20,17 +21,20 @@ import java.util.Map;
  * - For checking, the text of every version is remembered when it is recorded
  * (verify()).
  *
+ * Every change of the text is also passed to WordTracker, which keeps the word
+ * statistics.
+ *
  * If VersionHistory throws (for example "not implemented yet"), the editor
  * keeps working
  * without a history and the error is reported through lastError().
  */
 public class EditSession {
-
     private enum Run {
         NONE, TYPE, BACK, FORWARD
     }
 
     private final Editor editor = new TextEditor();
+    private final WordTracker words = new WordTracker(editor);
     private History history;
     private int limit = 200;
     private String lastError = "";
@@ -46,6 +50,11 @@ public class EditSession {
 
     public Editor editor() {
         return editor;
+    }
+
+    /** The link between the editor and the word statistics. */
+    public WordTracker words() {
+        return words;
     }
 
     /** The history, or null if VersionHistory could not be created. */
@@ -77,6 +86,7 @@ public class EditSession {
             runColumn = col;
         }
         editor.insertChar(c);
+        words.lineEdited(c);
         runText.append(c);
         if (c == ' ') {
             commit(); // a word is finished
@@ -85,8 +95,10 @@ public class EditSession {
 
     public void newLine() {
         commit();
+        words.finishWord();
         int line = editor.cursorLine(), col = editor.cursorColumn();
         editor.newLine();
+        words.lineSplit(line);
         record(Edit.insert(line, col, "\n"));
     }
 
@@ -101,12 +113,15 @@ public class EditSession {
                 runLine = line;
             }
             editor.backspace();
+            words.lineEdited((char) 0);
             runColumn = col - 1;
             runText.insert(0, gone);
         } else if (line > 0) {
             commit();
+            words.finishWord();
             int prevLength = editor.lineLength(line - 1);
             editor.backspace();
+            words.linesJoined(line - 1);
             record(Edit.delete(line - 1, prevLength, "\n"));
         }
     }
@@ -123,10 +138,13 @@ public class EditSession {
                 runColumn = col;
             }
             editor.delete();
+            words.lineEdited((char) 0);
             runText.append(gone);
         } else if (line < editor.lineCount() - 1) {
             commit();
+            words.finishWord();
             editor.delete();
+            words.linesJoined(line);
             record(Edit.delete(line, col, "\n"));
         }
     }
@@ -134,6 +152,7 @@ public class EditSession {
     /** Any cursor movement: finishes the current group first. */
     public void move(Runnable movement) {
         commit();
+        words.finishWord();
         movement.run();
     }
 
@@ -163,20 +182,26 @@ public class EditSession {
 
     public void undo() {
         commit();
+        words.finishWord();
         if (history != null)
             call(() -> history.undo(editor));
+        words.resync();
     }
 
     public void redo() {
         commit();
+        words.finishWord();
         if (history != null)
             call(() -> history.redo(editor));
+        words.resync();
     }
 
     public void goTo(Version v) {
         commit();
+        words.finishWord();
         if (history != null)
             call(() -> history.goTo(v, editor));
+        words.resync();
     }
 
     public void setLimit(int k) {
@@ -196,6 +221,7 @@ public class EditSession {
         run = Run.NONE;
         runText.setLength(0);
         editor.setText(text);
+        words.reset();
         newHistory();
     }
 
@@ -256,6 +282,7 @@ public class EditSession {
      */
     public String verify() {
         commit();
+        words.finishWord();
         StringBuilder problems = new StringBuilder();
         int count = 0;
         if (history == null) {
@@ -326,6 +353,7 @@ public class EditSession {
         } catch (RuntimeException e) {
             count += note(problems, "exception: " + describe(e));
         }
+        words.resync();
         return (count == 0 ? "OK: every check passed" : count + " problem(s) found") + "\n" + problems;
     }
 
