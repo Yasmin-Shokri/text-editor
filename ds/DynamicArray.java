@@ -1,7 +1,9 @@
 package ds;
 
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 /**
  * Index-based list on a dynamic array.
@@ -13,8 +15,8 @@ import java.util.NoSuchElementException;
  * the capacity is halved (it never goes below MIN_CAPACITY).
  */
 public class DynamicArray<E> implements IndexList<E> {
-
     public static final int MIN_CAPACITY = 4;
+    private static final int INSERTION_THRESHOLD = 16;
 
     private E[] data;
     private int size;
@@ -108,6 +110,56 @@ public class DynamicArray<E> implements IndexList<E> {
             newData[i] = data[i];
 
         data = newData;
+    }
+
+    @SuppressWarnings("unchecked")
+    public void sort(Comparator<? super E> cmp) {
+        Objects.requireNonNull(cmp);
+        if (size < 2)
+            return;
+
+        E[] aux = (E[]) new Object[size];
+        mergeSort(aux, 0, size, cmp);
+    }
+
+    /** Sorts data[lo, hi). */
+    private void mergeSort(E[] aux, int lo, int hi, Comparator<? super E> cmp) {
+        if (hi - lo <= INSERTION_THRESHOLD) {
+            insertionSort(lo, hi, cmp);
+            return;
+        }
+
+        int mid = (lo + hi) >>> 1;
+        mergeSort(aux, lo, mid, cmp);
+        mergeSort(aux, mid, hi, cmp);
+
+        // already in order, nothing to merge
+        if (cmp.compare(data[mid - 1], data[mid]) <= 0)
+            return;
+
+        // only the left half needs to be copied out
+        System.arraycopy(data, lo, aux, lo, mid - lo);
+
+        int i = lo, j = mid, k = lo;
+        while (i < mid && j < hi)
+            data[k++] = cmp.compare(data[j], aux[i]) < 0 ? data[j++] : aux[i++];
+
+        // leftover left elements (leftover right ones are already in place)
+        System.arraycopy(aux, i, data, k, mid - i);
+    }
+
+    /** Sorts the small range data[lo, hi). */
+    private void insertionSort(int lo, int hi, Comparator<? super E> cmp) {
+        for (int i = lo + 1; i < hi; i++) {
+            E key = data[i];
+            int j = i - 1;
+
+            while (j >= lo && cmp.compare(data[j], key) > 0) {
+                data[j + 1] = data[j];
+                j--;
+            }
+            data[j + 1] = key;
+        }
     }
 
     /**

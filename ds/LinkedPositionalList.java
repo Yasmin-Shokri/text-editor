@@ -11,7 +11,6 @@ import java.util.NoSuchElementException;
  * null.
  */
 public class LinkedPositionalList<E> implements PositionalList<E> {
-
     /** One node of the list. The node itself is the Position given to the user. */
     private static class Node<E> implements Position<E> {
         private E element;
@@ -19,7 +18,7 @@ public class LinkedPositionalList<E> implements PositionalList<E> {
         private Node<E> next;
         private LinkedPositionalList<E> owner; // null after the node is removed
 
-        Node(E element, Node<E> prev, Node<E> next, LinkedPositionalList<E> owner) {
+        public Node(E element, Node<E> prev, Node<E> next, LinkedPositionalList<E> owner) {
             this.element = element;
             this.prev = prev;
             this.next = next;

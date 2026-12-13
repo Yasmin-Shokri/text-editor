@@ -19,13 +19,12 @@ import java.util.NoSuchElementException;
  * text changes.
  */
 public class TextEditor implements Editor {
-
     /** A named bookmark on one character. */
     private static class Bookmark {
         final String name;
         Position<Character> pos;
 
-        Bookmark(String name, Position<Character> pos) {
+        public Bookmark(String name, Position<Character> pos) {
             this.name = name;
             this.pos = pos;
         }
@@ -393,7 +392,8 @@ public class TextEditor implements Editor {
             while (iterator.hasNext()) {
                 Position<Character> position = iterator.next();
 
-                if ((i > startLine || column > startColumn) && matchesAt(currentLine, position, pattern)) {
+                if ((i > startLine || column > startColumn)
+                        && matchesAt(currentLine, position, pattern)) {
                     curLine = i;
                     left = currentLine.before(position);
                     return true;

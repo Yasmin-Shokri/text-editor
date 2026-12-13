@@ -18,7 +18,7 @@ import java.util.NoSuchElementException;
  *   [TODO]  a method used by the test still throws UnsupportedOperationException
  * Part E is optional: its failures are reported as [ -- ] and do not count.
  */
-public class SelfCheck {
+public class SelfCheckTextEditor {
 
     private interface Test {
         void run() throws Exception;

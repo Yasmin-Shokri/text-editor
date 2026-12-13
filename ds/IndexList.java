@@ -5,7 +5,6 @@ package ds;
  * Indices start at 0. An invalid index throws IndexOutOfBoundsException.
  */
 public interface IndexList<E> extends Iterable<E> {
-
     /** Number of elements in the list. */
     int size();
 

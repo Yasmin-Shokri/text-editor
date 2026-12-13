@@ -7,7 +7,6 @@ package ds;
  * It becomes invalid only when its own element is removed.
  */
 public interface Position<E> {
-
     /**
      * Returns the element stored at this position.
      * 

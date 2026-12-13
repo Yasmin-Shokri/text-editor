@@ -21,7 +21,6 @@ import java.awt.font.FontRenderContext;
  * It only reads the editor through the Editor interface.
  */
 class TextCanvas extends JComponent implements Scrollable {
-
     private static final long serialVersionUID = 1L;
 
     static final Color BG = new Color(0xFBFBF8);

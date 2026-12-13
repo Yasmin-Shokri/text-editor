@@ -14,7 +14,6 @@ package editor;
  * with '\n' between two lines (no '\n' after the last line).
  */
 public interface Editor extends Iterable<Character> {
-
     // ------------------------------------------------------------ reading the text
 
     /** Number of lines (always at least 1). */

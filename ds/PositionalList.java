@@ -8,7 +8,6 @@ package ds;
  * or it belongs to another list).
  */
 public interface PositionalList<E> extends Iterable<E> {
-
     /** Number of elements. */
     int size();
 
